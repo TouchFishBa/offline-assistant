@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>离线语音助手 - Web Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+        
+        .status {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+        
+        .main-content {
+            padding: 30px;
+        }
+        
+        .input-section {
+            margin-bottom: 20px;
+        }
+        
+        .input-wrapper {
+            display: flex;
+            gap: 10px;
+        }
+        
+        #userInput {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            resize: vertical;
+            min-height: 60px;
+            transition: border-color 0.3s;
+        }
+        
+        #userInput:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        #sendBtn {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        #sendBtn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        #sendBtn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .quick-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .quick-btn {
+            padding: 10px 20px;
+            background: #f5f5f5;
+            border: 2px solid #e0e0e0;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+        
+        .quick-btn:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+        
+        .result-section {
+            display: none;
+        }
+        
+        .result-section.show {
+            display: block;
+        }
+        
+        .result-card {
+            background: #f8f9ff;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 0 12px 12px 0;
+        }
+        
+        .result-card h3 {
+            color: #667eea;
+            font-size: 14px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .result-content {
+            font-size: 16px;
+            color: #333;
+        }
+        
+        .command-display {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .success-message {
+            color: #28a745;
+            font-weight: 500;
+        }
+        
+        .raw-output {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: #666;
+            overflow-x: auto;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .loading.show {
+            display: block;
+        }
+        
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .error {
+            background: #fee;
+            color: #c33;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .history-section {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .history-title {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .history-item {
+            background: #f8f9ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .history-input {
+            color: #667eea;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .history-output {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 600px) {
+            .input-wrapper {
+                flex-direction: column;
+            }
+            
+            #sendBtn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🎙️ 离线语音助手</h1>
+            <p>基于 Qwen2.5-0.5B 微调模型</p>
+            <span class="status">● 模型已加载</span>
+        </header>
+        
+        <main class="main-content">
+            <div class="input-section">
+                <div class="input-wrapper">
+                    <textarea id="userInput" placeholder="输入指令，例如：&#10;午餐花了35块&#10;明天下午3点开会&#10;今天看了流浪地球"></textarea>
+                    <button id="sendBtn">发送</button>
+                </div>
+            </div>
+            
+            <div class="quick-actions">
+                <button class="quick-btn" data-text="早餐15块">🍳 记账</button>
+                <button class="quick-btn" data-text="下午3点开会">⏰ 待办</button>
+                <button class="quick-btn" data-text="今天心情很好">📝 笔记</button>
+                <button class="quick-btn" data-text="这周花了多少钱">📊 查询</button>
+            </div>
+            
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>模型思考中...</p>
+            </div>
+            
+            <div class="result-section" id="resultSection">
+                <div class="result-card">
+                    <h3>🤖 模型理解</h3>
+                    <div class="command-display" id="parsedCommand"></div>
+                </div>
+                
+                <div class="result-card">
+                    <h3>✅ 执行结果</h3>
+                    <div class="result-content success-message" id="executionResult"></div>
+                </div>
+                
+                <div class="result-card">
+                    <h3>📝 原始输出</h3>
+                    <div class="raw-output" id="rawResponse"></div>
+                </div>
+            </div>
+            
+            <div class="history-section" id="historySection" style="display: none;">
+                <h2 class="history-title">📜 历史记录</h2>
+                <div id="historyList"></div>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        const API_URL = 'http://localhost:8000';
+        let history = [];
+        
+        const userInput = document.getElementById('userInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const loading = document.getElementById('loading');
+        const resultSection = document.getElementById('resultSection');
+        const parsedCommand = document.getElementById('parsedCommand');
+        const executionResult = document.getElementById('executionResult');
+        const rawResponse = document.getElementById('rawResponse');
+        const historySection = document.getElementById('historySection');
+        const historyList = document.getElementById('historyList');
+        
+        // 发送消息
+        async function sendMessage() {
+            const text = userInput.value.trim();
+            if (!text) return;
+            
+            sendBtn.disabled = true;
+            loading.classList.add('show');
+            resultSection.classList.remove('show');
+            
+            try {
+                const response = await fetch(`${API_URL}/chat`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ text })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    displayResult(data);
+                    addToHistory(text, data);
+                } else {
+                    showError('请求失败');
+                }
+            } catch (error) {
+                showError('连接失败，请确保后端服务已启动');
+                console.error(error);
+            } finally {
+                sendBtn.disabled = false;
+                loading.classList.remove('show');
+            }
+        }
+        
+        // 显示结果
+        function displayResult(data) {
+            parsedCommand.innerHTML = `<pre>${JSON.stringify(data.parsed_command, null, 2)}</pre>`;
+            executionResult.textContent = data.message;
+            rawResponse.textContent = data.raw_response;
+            resultSection.classList.add('show');
+            userInput.value = '';
+        }
+        
+        // 显示错误
+        function showError(message) {
+            executionResult.innerHTML = `<div class="error">${message}</div>`;
+            resultSection.classList.add('show');
+        }
+        
+        // 添加到历史
+        function addToHistory(input, data) {
+            history.unshift({ input, ...data });
+            if (history.length > 10) history.pop();
+            
+            historySection.style.display = 'block';
+            renderHistory();
+        }
+        
+        // 渲染历史
+        function renderHistory() {
+            historyList.innerHTML = history.map(item => `
+                <div class="history-item">
+                    <div class="history-input">${item.input}</div>
+                    <div class="history-output">${item.raw_response}</div>
+                </div>
+            `).join('');
+        }
+        
+        // 事件监听
+        sendBtn.addEventListener('click', sendMessage);
+        
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+        
+        // 快捷按钮
+        document.querySelectorAll('.quick-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                userInput.value = btn.dataset.text;
+                sendMessage();
+            });
+        });
+        
+        // 检查后端状态
+        async function checkBackend() {
+            try {
+                const response = await fetch(`${API_URL}/`);
+                if (response.ok) {
+                    console.log('后端连接正常');
+                }
+            } catch (error) {
+                showError('无法连接到后端服务，请运行: python app.py');
+            }
+        }
+        
+        checkBackend();
+    </script>
+</body>
+</html>

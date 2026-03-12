@@ -1,0 +1,832 @@
+/* 基础样式 */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--vscode-foreground);
+    background:
+        radial-gradient(1200px 600px at 10% 0%, rgba(120, 255, 190, 0.16), rgba(120, 255, 190, 0) 60%),
+        radial-gradient(1000px 500px at 90% 10%, rgba(160, 255, 120, 0.12), rgba(160, 255, 120, 0) 55%),
+        radial-gradient(900px 500px at 30% 100%, rgba(120, 255, 240, 0.12), rgba(120, 255, 240, 0) 60%),
+        linear-gradient(180deg, rgba(10, 14, 23, 1), rgba(8, 10, 16, 1));
+    animation: bg-pastel-shift 40s linear infinite;
+    padding: 16px;
+}
+
+@keyframes bg-pastel-shift {
+    0%, 24.99% {
+        background:
+            radial-gradient(1200px 600px at 10% 0%, rgba(120, 255, 190, 0.16), rgba(120, 255, 190, 0) 60%),
+            radial-gradient(1000px 500px at 90% 10%, rgba(160, 255, 120, 0.12), rgba(160, 255, 120, 0) 55%),
+            radial-gradient(900px 500px at 30% 100%, rgba(120, 255, 240, 0.12), rgba(120, 255, 240, 0) 60%),
+            linear-gradient(180deg, rgba(10, 14, 23, 1), rgba(8, 10, 16, 1));
+    }
+
+    25%, 49.99% {
+        background:
+            radial-gradient(1200px 600px at 10% 0%, rgba(255, 240, 120, 0.16), rgba(255, 240, 120, 0) 60%),
+            radial-gradient(1000px 500px at 90% 10%, rgba(255, 214, 10, 0.14), rgba(255, 214, 10, 0) 55%),
+            radial-gradient(900px 500px at 30% 100%, rgba(255, 180, 120, 0.12), rgba(255, 180, 120, 0) 60%),
+            linear-gradient(180deg, rgba(10, 14, 23, 1), rgba(8, 10, 16, 1));
+    }
+
+    50%, 74.99% {
+        background:
+            radial-gradient(1200px 600px at 10% 0%, rgba(190, 160, 255, 0.16), rgba(190, 160, 255, 0) 60%),
+            radial-gradient(1000px 500px at 90% 10%, rgba(160, 120, 255, 0.12), rgba(160, 120, 255, 0) 55%),
+            radial-gradient(900px 500px at 30% 100%, rgba(220, 190, 255, 0.12), rgba(220, 190, 255, 0) 60%),
+            linear-gradient(180deg, rgba(10, 14, 23, 1), rgba(8, 10, 16, 1));
+    }
+
+    75%, 99.99% {
+        background:
+            radial-gradient(1200px 600px at 10% 0%, rgba(255, 160, 220, 0.16), rgba(255, 160, 220, 0) 60%),
+            radial-gradient(1000px 500px at 90% 10%, rgba(255, 120, 190, 0.12), rgba(255, 120, 190, 0) 55%),
+            radial-gradient(900px 500px at 30% 100%, rgba(255, 200, 240, 0.12), rgba(255, 200, 240, 0) 60%),
+            linear-gradient(180deg, rgba(10, 14, 23, 1), rgba(8, 10, 16, 1));
+    }
+
+    100% {
+        background:
+            radial-gradient(1200px 600px at 10% 0%, rgba(120, 255, 190, 0.16), rgba(120, 255, 190, 0) 60%),
+            radial-gradient(1000px 500px at 90% 10%, rgba(160, 255, 120, 0.12), rgba(160, 255, 120, 0) 55%),
+            radial-gradient(900px 500px at 30% 100%, rgba(120, 255, 240, 0.12), rgba(120, 255, 240, 0) 60%),
+            linear-gradient(180deg, rgba(10, 14, 23, 1), rgba(8, 10, 16, 1));
+    }
+}
+
+#app {
+    width: 100%;
+    max-width: 100%;
+    padding-bottom: 100px;
+}
+
+.proxy-settings,
+.network-settings {
+    display: none;
+}
+
+body.logged-in .proxy-settings,
+body.logged-in .network-settings {
+    display: block;
+}
+
+body.logged-in .operation-notice {
+    display: none;
+}
+
+.usage-guide {
+    margin-top: 16px;
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(0, 255, 163, 0.08);
+    border: 1px solid rgba(0, 255, 163, 0.45);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
+    color: rgba(0, 255, 163, 0.98);
+}
+
+.usage-guide h3 {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+    font-weight: 800;
+    color: rgba(0, 255, 163, 0.98);
+}
+
+.usage-guide-items {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.usage-guide-divider {
+    height: 1px;
+    width: 100%;
+    margin: 12px 0;
+    background: rgba(0, 255, 163, 0.28);
+}
+
+.usage-guide-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.usage-guide-contact-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: rgba(0, 255, 163, 0.98);
+}
+
+.btn-guide-green {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    color: #072018;
+    background: linear-gradient(135deg, rgba(0, 255, 163, 0.95), rgba(160, 255, 120, 0.95));
+    box-shadow: 0 10px 22px rgba(0, 255, 163, 0.14);
+}
+
+.btn-guide-green:hover:not(:disabled) {
+    filter: brightness(1.06);
+}
+
+.operation-notice {
+    margin-top: 16px;
+    padding: 12px;
+    border-radius: 6px;
+    background:
+        linear-gradient(135deg, rgba(255, 0, 128, 0.14), rgba(0, 212, 255, 0.10));
+    border: 1px solid rgba(0, 212, 255, 0.55);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+}
+
+.operation-notice h3 {
+    margin: 0 0 8px 0;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+}
+
+.operation-notice ul {
+    margin: 0;
+    padding-left: 16px;
+}
+
+.operation-notice li {
+    margin: 12px 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--vscode-foreground);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.35;
+    padding: 10px 10px;
+    border-radius: 10px;
+    background:
+        linear-gradient(135deg, rgba(255, 0, 128, 0.12), rgba(0, 212, 255, 0.10));
+    border: 1px solid rgba(0, 212, 255, 0.40);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16);
+}
+
+.operation-notice-text {
+    flex: 1;
+}
+
+.btn-operation-open {
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    background:
+        linear-gradient(135deg, rgba(255, 214, 10, 0.95), rgba(255, 0, 128, 0.92));
+    color: #0b1020;
+    box-shadow: 0 10px 22px rgba(255, 0, 128, 0.14);
+    flex-shrink: 0;
+}
+
+.btn-operation-open:hover:not(:disabled) {
+    filter: brightness(1.06);
+}
+
+.operation-support {
+    margin-top: 12px;
+    padding: 10px 10px;
+    border-radius: 10px;
+    background:
+        linear-gradient(135deg, rgba(255, 76, 76, 0.14), rgba(255, 0, 128, 0.08));
+    border: 1px solid rgba(255, 76, 76, 0.55);
+    color: rgba(255, 120, 120, 0.98);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.operation-support > div {
+    margin: 6px 0;
+}
+
+.operation-warning {
+    margin-top: 12px;
+    padding: 10px 10px;
+    border-radius: 10px;
+    background:
+        linear-gradient(135deg, rgba(255, 214, 10, 0.16), rgba(255, 140, 0, 0.10));
+    border: 1px solid rgba(255, 214, 10, 0.55);
+    color: rgba(255, 214, 10, 0.98);
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+/* 通知区域样式 */
+.notice-area {
+    margin-bottom: 16px;
+    padding: 12px;
+    border-radius: 6px;
+    background:
+        linear-gradient(135deg, rgba(0, 212, 255, 0.12), rgba(0, 255, 163, 0.10));
+    border: 1px solid rgba(0, 255, 163, 0.55);
+    transition: all 0.2s ease;
+}
+
+.notice-area[style*="cursor: pointer"] {
+    user-select: none;
+}
+
+.notice-area[style*="cursor: pointer"]:hover {
+    background-color: var(--vscode-list-hoverBackground);
+    border-color: var(--vscode-focusBorder);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.notice-area[style*="cursor: pointer"]:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.notice-content {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--vscode-inputValidation-infoForeground);
+}
+
+.notice-content p {
+    margin: 0 0 8px 0;
+}
+
+.notice-content p:last-child {
+    margin-bottom: 0;
+}
+
+.notice-content a {
+    color: var(--vscode-textLink-foreground);
+    text-decoration: none;
+}
+
+.notice-content a:hover {
+    color: var(--vscode-textLink-activeForeground);
+    text-decoration: underline;
+}
+
+/* 标题样式 */
+h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--vscode-foreground);
+}
+
+/* 登录表单样式 */
+.login-form {
+    width: 100%;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--vscode-input-border);
+    border-radius: 4px;
+    background-color: var(--vscode-input-background);
+    color: var(--vscode-input-foreground);
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+input[type="text"]:focus {
+    border-color: rgba(0, 212, 255, 0.9);
+    box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.18);
+}
+
+input[type="text"]::placeholder {
+    color: var(--vscode-input-placeholderForeground);
+}
+
+/* 按钮样式 */
+button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    outline: none;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background:
+        linear-gradient(135deg, rgba(255, 0, 128, 0.95), rgba(0, 212, 255, 0.95));
+    color: #0b1020;
+    box-shadow: 0 10px 22px rgba(255, 0, 128, 0.14);
+}
+
+.btn-primary:hover:not(:disabled) {
+    filter: brightness(1.06);
+}
+
+.btn-expired {
+    background-color: var(--vscode-errorForeground) !important;
+    color: var(--vscode-errorBackground) !important;
+    opacity: 1;
+}
+
+.btn-expired:disabled {
+    opacity: 1;
+}
+
+.btn-secondary {
+    background-color: var(--vscode-button-secondaryBackground);
+    color: var(--vscode-button-secondaryForeground);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background-color: var(--vscode-button-secondaryHoverBackground);
+}
+
+.btn-danger {
+    background:
+        linear-gradient(135deg, rgba(255, 76, 76, 0.95), rgba(255, 0, 128, 0.90));
+    color: #0b1020;
+}
+
+.btn-danger:hover:not(:disabled) {
+    opacity: 0.8;
+}
+
+.btn-warning {
+    background:
+        linear-gradient(135deg, rgba(255, 214, 10, 0.95), rgba(255, 140, 0, 0.95));
+    color: #0b1020;
+}
+
+.btn-warning:hover:not(:disabled) {
+    opacity: 0.85;
+}
+
+/* 用户状态样式 */
+.user-status {
+    width: 100%;
+}
+
+.user-info {
+    margin-bottom: 16px;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--vscode-sideBar-border);
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.label {
+    font-weight: 500;
+    color: var(--vscode-foreground);
+    flex-shrink: 0;
+}
+
+.value {
+    color: var(--vscode-descriptionForeground);
+    text-align: right;
+    word-break: break-all;
+}
+
+.status-expired {
+    color: var(--vscode-errorForeground);
+}
+
+.status-active {
+    color: var(--vscode-terminal-ansiGreen);
+}
+
+/* 带复制按钮的值容器 */
+.value-with-copy {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+/* 复制按钮样式 */
+.btn-copy {
+    padding: 4px;
+    border: none;
+    border-radius: 3px;
+    background-color: transparent;
+    color: var(--vscode-descriptionForeground);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+}
+
+.btn-copy:hover {
+    background-color: var(--vscode-toolbar-hoverBackground);
+    color: var(--vscode-foreground);
+}
+
+.btn-copy:active {
+    background-color: var(--vscode-toolbar-activeBackground);
+}
+
+.btn-copy svg {
+    width: 12px;
+    height: 12px;
+}
+
+/* 操作按钮区域 */
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+/* 代理设置样式 */
+.proxy-settings {
+    width: 100%;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--vscode-sideBar-border);
+}
+
+.proxy-form {
+    width: 100%;
+}
+
+.proxy-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.proxy-actions button {
+    flex: 1;
+    font-size: 12px;
+    padding: 6px 8px;
+}
+
+.proxy-help {
+    margin-bottom: 12px;
+    padding: 8px;
+    background-color: var(--vscode-inputValidation-infoBackground);
+    border: 1px solid var(--vscode-inputValidation-infoBorder);
+    border-radius: 4px;
+    font-size: 11px;
+    color: var(--vscode-inputValidation-infoForeground);
+}
+
+.proxy-help p {
+    margin: 0 0 6px 0;
+    font-weight: 500;
+}
+
+.proxy-help p:last-child {
+    margin-bottom: 0;
+}
+
+.proxy-help ul {
+    margin: 6px 0 6px 16px;
+    padding: 0;
+}
+
+.proxy-help li {
+    margin: 2px 0;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 10px;
+}
+
+/* 网络设置样式 */
+.network-settings {
+    width: 100%;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--vscode-sideBar-border);
+}
+
+.network-form {
+    width: 100%;
+}
+
+.setting-group {
+    margin-bottom: 12px;
+}
+
+.setting-label {
+    display: block;
+    font-weight: 500;
+    color: var(--vscode-foreground);
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.radio-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    position: relative;
+}
+
+.radio-option:hover {
+    background-color: var(--vscode-list-hoverBackground);
+}
+
+.radio-option.recommended {
+    background-color: var(--vscode-inputValidation-infoBackground);
+    border: 1px solid var(--vscode-inputValidation-infoBorder);
+}
+
+.radio-option input[type="radio"] {
+    margin: 0;
+    cursor: pointer;
+}
+
+.radio-text {
+    font-size: 13px;
+    color: var(--vscode-foreground);
+    cursor: pointer;
+}
+
+.recommended-badge {
+    background-color: var(--vscode-button-background);
+    color: var(--vscode-button-foreground);
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-weight: 500;
+    margin-left: auto;
+}
+
+.network-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 12px;
+}
+
+.network-actions button {
+    flex: 1;
+    font-size: 12px;
+    padding: 6px 8px;
+}
+
+.network-help {
+    margin-bottom: 12px;
+    padding: 8px;
+    background-color: var(--vscode-inputValidation-infoBackground);
+    border: 1px solid var(--vscode-inputValidation-infoBorder);
+    border-radius: 4px;
+    font-size: 11px;
+    color: var(--vscode-inputValidation-infoForeground);
+}
+
+.network-help p {
+    margin: 0 0 6px 0;
+}
+
+.network-help p:last-child {
+    margin-bottom: 0;
+}
+
+.network-help ul {
+    margin: 6px 0 6px 16px;
+    padding: 0;
+}
+
+.network-help li {
+    margin: 2px 0;
+    font-size: 10px;
+}
+
+/* 消息样式 */
+.message {
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    margin-top: 8px;
+    display: none;
+}
+
+.message.info {
+    background:
+        linear-gradient(135deg, rgba(0, 212, 255, 0.14), rgba(0, 255, 163, 0.10));
+    color: var(--vscode-foreground);
+    border: 1px solid rgba(0, 212, 255, 0.55);
+}
+
+.message.success {
+    background:
+        linear-gradient(135deg, rgba(0, 255, 163, 0.16), rgba(0, 212, 255, 0.10));
+    color: var(--vscode-foreground);
+    border: 1px solid rgba(0, 255, 163, 0.60);
+}
+
+.message.error {
+    background:
+        linear-gradient(135deg, rgba(255, 76, 76, 0.18), rgba(255, 0, 128, 0.10));
+    color: var(--vscode-foreground);
+    border: 1px solid rgba(255, 76, 76, 0.60);
+}
+
+/* 加载状态样式 */
+.loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    gap: 12px;
+}
+
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--vscode-progressBar-background);
+    border-top: 2px solid var(--vscode-progressBar-foreground);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* 响应式设计 */
+@media (max-width: 300px) {
+    body {
+        padding: 12px;
+    }
+    
+    .input-group {
+        gap: 6px;
+    }
+    
+    button {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+    
+    .info-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .value {
+        text-align: left;
+    }
+
+    .value-with-copy {
+        justify-content: flex-start;
+    }
+}
+
+/* 自定义弹窗样式 */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.modal-content {
+    background-color: var(--vscode-editor-background);
+    border: 1px solid var(--vscode-panel-border);
+    border-radius: 6px;
+    min-width: 280px;
+    max-width: 90%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    animation: slideIn 0.2s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-header {
+    padding: 16px;
+    border-bottom: 1px solid var(--vscode-panel-border);
+}
+
+.modal-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--vscode-foreground);
+}
+
+.modal-body {
+    padding: 16px;
+}
+
+.modal-body p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--vscode-foreground);
+}
+
+.modal-footer {
+    padding: 12px 16px;
+    border-top: 1px solid var(--vscode-panel-border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.modal-footer button {
+    padding: 6px 16px;
+    font-size: 13px;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--vscode-scrollbarSlider-background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--vscode-scrollbarSlider-hoverBackground);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--vscode-scrollbarSlider-activeBackground);
+}

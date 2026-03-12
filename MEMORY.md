@@ -1,0 +1,2 @@
+- UI Rule: All newly added UI elements and colors must adapt to the current theme changes (using ThemeExtension context methods like context.primaryColor, context.backgroundColor, context.isGlassTheme).
+- Code reuse: Aggressively reuse existing utility classes (utils/), shared methods, and providers (e.g., AppProvider, DatabaseService) to ensure codebase consistency and avoid reinventing the wheel.
