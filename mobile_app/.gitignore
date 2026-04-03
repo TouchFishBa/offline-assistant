@@ -57,3 +57,12 @@ app.*.map.json
 temp_apk/
 _bmad/
 _bmad-output/
+
+# Large model binaries (>50MB, too large for Gitee free tier)
+# kokoro TTS
+assets/models/kokoro/model.int8.onnx
+assets/models/kokoro/voices.bin
+# sensevoice ASR
+assets/models/sensevoice/model.onnx
+# LLM
+assets/models/*.gguf
