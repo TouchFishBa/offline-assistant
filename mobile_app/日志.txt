@@ -1,0 +1,44 @@
+W/sherpa-onnx( 3513): /home/runner/work/sherpa-onnx/sherpa-onnx/sherpa-onnx/csrc/offline-tts-kokoro-impl.h:Generate:305
+W/sherpa-onnx( 3513): Split it into 1 batches. batch size: 1. Number of sentences: 1
+D/FloatingOverlayService( 3513): updateOverlayState: idle
+I/flutter ( 3513): [FloatingOverlay] updateOverlayState: idle
+D/FloatingOverlayService( 3513): hideFloatingUI
+I/HandWritingStubImpl( 3513): refreshLastKeyboardType: 1
+I/HandWritingStubImpl( 3513): getCurrentKeyboardType: 1
+W/WindowOnBackDispatcher( 3513): sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda12@5ccdc01
+I/AudioManager( 3513): In isBluetoothScoOn() calling application: com.example.voice_assistant
+I/flutter ( 3513): [SenseVoiceService] recorder released for handoff
+I/HandWritingStubImpl( 3513): refreshLastKeyboardType: 1
+I/ImeTracker( 3513): com.example.voice_assistant:d0f2a6f8: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_CLOSE_CURRENT_SESSION fromUser false
+I/ImeTracker( 3513): com.example.voice_assistant:d0f2a6f8: onFailed at PHASE_CLIENT_VIEW_SERVED
+W/InputMethodManager( 3513): No current root view, ignoring closeCurrentInput()
+I/flutter ( 3513): [SenseVoiceService] microphone permission: PermissionStatus.granted
+D/FloatingOverlayService( 3513): startFloatingService
+I/flutter ( 3513): [AppProvider] 强制重启唤醒监听（切换到后台）
+I/AudioManager( 3513): In isBluetoothScoOn() calling application: com.example.voice_assistant
+I/flutter ( 3513): [WakeWordService] 录音器已重建
+D/AudioManager( 3513): getMode: mode=0, callApp=com.example.voice_assistant
+I/AudioManager( 3513): In isSpeakerphoneOn() calling application: com.example.voice_assistant
+D/AudioRecordStub( 3513): AudioRecordStub() create
+I/AudioRecordImpl( 3513): initAudioRecordImpl()
+D/AudioRecord( 3513): set(): inputSource 0, sampleRate 16000, format 0x1, channelMask 0x10, frameCount 1280, notificationFrames 0, sessionId 0, transferType 0, flags 0, attributionSource AttributionSourceState{pid: 3513, uid: 10899, deviceId: 0, packageName: com.example.voice_assistant, attributionTag: (null), token: binder:0xb400007a29e10c70, renouncedPermissions: [], next: []}uid -1, pid -1
+V/xlog_client( 3513): xlog_check_permission event name audio_track_message level 0
+I/AudioRecord( 3513): start mSessionID=39665 start(10893): sync event 0 trigger session 0  packageName: com.example.voice_assistant
+I/flutter ( 3513): [WakeWordService] 开始监听唤醒词 (generation=3)
+I/AudioTrack( 3513): start(10891): prior state:STATE_STOPPED packageName: com.example.voice_assistant
+D/AudioRepeatStartCheck( 3513): [AudioRepeatStartStopCheck], enter: uid = 10899, session = 39657, uidnowTime = 1775113855
+D/AudioRepeatStartCheck( 3513): [AudioRepeatStartStopCheck] isAnomaly = 0
+D/AudioRecordImpl( 3513): [audioRecordData][fine] 5s(f:5040 m:0 s:0) : pid 3513 uid 10899 sessionId 39665 sr 16000 ch 1 fmt 1
+I/AudioTrack( 3513): stop(sessionID=39657), packageName: com.example.voice_assistant
+D/AudioTrack( 3513): stop(10891): prior state:STATE_ACTIVE
+D/AudioTrack( 3513): stop(10891): called with 58259 frames delivered
+I/AudioTrack( 3513): stop(sessionID=39657), packageName: com.example.voice_assistant
+D/AudioTrack( 3513): stop(10891): prior state:STATE_STOPPED
+D/AudioTrack( 3513): ~AudioTrack(sessionID=39657)
+I/AudioTrack( 3513): stop(sessionID=39657), packageName: com.example.voice_assistant
+D/AudioTrack( 3513): stop(10891): prior state:STATE_STOPPED
+D/AudioTrackStub( 3513): ~AudioTrackStub() destroy
+I/flutter ( 3513): [TTSService] streaming playback complete samples=58259 sampleRate=24000
+I/flutter ( 3513): [SenseVoiceService] recorder was not active before pause
+I/flutter ( 3513): [AppProvider] QRY TTS 播报完成
+I/flutter ( 3513): [AppProvider] 执行结果: 查询结果：没有找到相关消费记录

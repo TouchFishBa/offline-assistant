@@ -1,0 +1,40 @@
+<svg width="520" height="920" viewBox="0 0 520 920" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="520" height="920" rx="28" fill="#FFF8F3"/>
+
+  <rect x="18" y="24" width="484" height="360" rx="22" fill="#FFFFFF" stroke="#FFD7BA" stroke-width="2"/>
+  <text x="42" y="72" font-size="22" font-weight="700" fill="#2F3437">开启随时唤醒</text>
+  <text x="42" y="112" font-size="16" fill="#7A7E84">开启后可在后台持续等待唤醒词</text>
+  <rect x="404" y="50" width="72" height="42" rx="21" fill="#F2E8DB" stroke="#D7C8B6" stroke-width="2"/>
+  <circle cx="425" cy="71" r="14" fill="#D0C2B0"/>
+  <text x="42" y="156" font-size="16" font-weight="600" fill="#666C73">当前处于关闭状态</text>
+
+  <line x1="34" y1="190" x2="486" y2="190" stroke="#F5E1CF" stroke-width="2"/>
+
+  <text x="42" y="242" font-size="22" font-weight="700" fill="#2F3437">权限状态</text>
+
+  <text x="42" y="292" font-size="18" font-weight="700" fill="#2F3437">麦克风权限</text>
+  <text x="42" y="324" font-size="16" fill="#8A8F95">未开启</text>
+  <text x="392" y="308" font-size="18" font-weight="700" fill="#FF8D37">去开启</text>
+
+  <text x="42" y="382" font-size="18" font-weight="700" fill="#2F3437">悬浮窗权限</text>
+  <text x="42" y="414" font-size="16" fill="#8A8F95">未开启</text>
+  <text x="392" y="398" font-size="18" font-weight="700" fill="#FF8D37">去开启</text>
+
+  <rect x="18" y="408" width="484" height="238" rx="22" fill="#FFFFFF" stroke="#FFD7BA" stroke-width="2"/>
+  <text x="42" y="456" font-size="22" font-weight="700" fill="#2F3437">自定义唤醒词</text>
+  <rect x="42" y="494" width="286" height="52" rx="16" fill="#FFFFFF" stroke="#FFD7BA" stroke-width="2"/>
+  <text x="62" y="527" font-size="16" fill="#8A8F95">输入 2-8 个中文字符...</text>
+  <rect x="350" y="494" width="108" height="52" rx="18" fill="#FF983F"/>
+  <text x="382" y="527" font-size="18" font-weight="700" fill="#FFFFFF">添加</text>
+
+  <line x1="42" y1="570" x2="478" y2="570" stroke="#F5E1CF" stroke-width="2"/>
+  <text x="42" y="610" font-size="18" font-weight="700" fill="#2F3437">已添加唤醒词 (0)</text>
+  <text x="42" y="638" font-size="16" fill="#8A8F95">暂无自定义唤醒词</text>
+
+  <rect x="18" y="670" width="484" height="176" rx="22" fill="#FFFFFF" stroke="#FFD7BA" stroke-width="2" opacity="0.82"/>
+  <text x="42" y="718" font-size="22" font-weight="700" fill="#2F3437">唤醒阈值</text>
+  <text x="42" y="758" font-size="18" fill="#666C73">当前阈值：0.44</text>
+  <text x="42" y="790" font-size="18" fill="#666C73">当前档位：均衡</text>
+  <rect x="382" y="698" width="84" height="48" rx="18" fill="#FFF3E8" stroke="#FFB476" stroke-width="2"/>
+  <text x="404" y="728" font-size="18" font-weight="700" fill="#FF983F">均衡</text>
+</svg>

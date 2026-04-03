@@ -1,0 +1,94 @@
+name: voice_assistant
+description: 离线智能语音助手 APP
+
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # 状态管理
+  provider: ^6.1.1
+  
+  # 本地存储
+  shared_preferences: ^2.2.2
+  sqflite: ^2.3.0
+  path_provider: ^2.1.1
+  
+  # 权限管理
+  permission_handler: ^11.3.1
+  
+  # 文件选择 (使用兼容版本)
+  file_picker: ^8.0.0
+  
+  # UI 组件
+  flutter_markdown: ^0.6.18
+  fl_chart: ^0.70.0
+  
+  # FFI 支持
+  ffi: ^2.1.0
+  
+  # UUID 生成
+  uuid: ^4.2.1
+  
+  # 录音
+  record: ^5.1.0
+  
+  # 语音唤醒 (Sherpa-ONNX)
+  sherpa_onnx: 1.12.34
+  lpinyin: ^2.0.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.1
+  mockito: ^5.4.2
+  build_runner: ^2.4.7
+
+dependency_overrides:
+  record_linux: ^1.0.0
+
+flutter:
+  uses-material-design: true
+
+  fonts:
+    - family: ZCOOLKuaiLe
+      fonts:
+        - asset: assets/fonts/ZCOOLKuaiLe-Regular.ttf
+    - family: ZCOOLQingKe
+      fonts:
+        - asset: assets/fonts/ZCOOLQingKeHuangYou-Regular.ttf
+    - family: MaShanZheng
+      fonts:
+        - asset: assets/fonts/MaShanZheng-Regular.ttf
+    - family: ZCOOLXiaoWei
+      fonts:
+        - asset: assets/fonts/ZCOOLXiaoWei-Regular.ttf
+    - family: ZhiMangXing
+      fonts:
+        - asset: assets/fonts/ZhiMangXing-Regular.ttf
+
+  assets:
+    - assets/models/
+    - assets/models/sherpa-kws/
+    - assets/models/sensevoice/
+    # Kokoro TTS 模型文件
+    - assets/models/kokoro/model.int8.onnx
+    - assets/models/kokoro/voices.bin
+    - assets/models/kokoro/tokens.txt
+    - assets/models/kokoro/lexicon-zh.txt
+    # Kokoro espeak-ng-data 文件
+    - assets/models/kokoro/espeak-ng-data/phondata
+    - assets/models/kokoro/espeak-ng-data/phondata-manifest
+    - assets/models/kokoro/espeak-ng-data/phonindex
+    - assets/models/kokoro/espeak-ng-data/phontab
+    - assets/models/kokoro/espeak-ng-data/intonations
+    - assets/models/kokoro/espeak-ng-data/en_dict
+    - assets/models/kokoro/espeak-ng-data/cmn_dict
+    - assets/config/
+    - assets/bin/

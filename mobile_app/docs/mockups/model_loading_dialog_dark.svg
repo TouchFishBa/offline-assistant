@@ -1,0 +1,75 @@
+<svg width="720" height="1280" viewBox="0 0 720 1280" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg2" x1="48" y1="46" x2="662" y2="1202" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#101B3A"/>
+      <stop offset="1" stop-color="#16244D"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="138" y1="238" x2="582" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1C2B56" stop-opacity="0.96"/>
+      <stop offset="1" stop-color="#162548" stop-opacity="0.98"/>
+    </linearGradient>
+    <linearGradient id="hero2" x1="160" y1="258" x2="560" y2="510" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#364B92"/>
+      <stop offset="1" stop-color="#1E84D7"/>
+    </linearGradient>
+    <linearGradient id="active" x1="168" y1="684" x2="552" y2="812" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2D6DFF"/>
+      <stop offset="1" stop-color="#1DB8FF"/>
+    </linearGradient>
+    <filter id="shadow2" x="92" y="190" width="536" height="764" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="20"/>
+      <feGaussianBlur stdDeviation="24"/>
+      <feComposite in2="hardAlpha" operator="out"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.0208333 0 0 0 0 0.0557292 0 0 0 0 0.145833 0 0 0 0.45 0"/>
+      <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1_1"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1_1" result="shape"/>
+    </filter>
+  </defs>
+
+  <rect width="720" height="1280" fill="url(#bg2)"/>
+  <circle cx="597" cy="178" r="136" fill="#27428B" fill-opacity="0.26"/>
+  <circle cx="122" cy="1090" r="160" fill="#1F4D77" fill-opacity="0.21"/>
+
+  <g filter="url(#shadow2)">
+    <rect x="140" y="240" width="440" height="668" rx="40" fill="url(#glass)"/>
+    <rect x="140.5" y="240.5" width="439" height="667" rx="39.5" stroke="#6D90DE" stroke-opacity="0.28"/>
+    <rect x="160" y="260" width="400" height="220" rx="30" fill="url(#hero2)"/>
+    <rect x="160.5" y="260.5" width="399" height="219" rx="29.5" stroke="#9BC8FF" stroke-opacity="0.34"/>
+
+    <circle cx="220" cy="330" r="35" fill="#183060"/>
+    <path d="M220 304C208.954 304 200 312.954 200 324C200 330.777 203.376 336.764 208.54 340.381V353C208.54 359.075 213.465 364 219.54 364H220.46C226.535 364 231.46 359.075 231.46 353V340.381C236.624 336.764 240 330.777 240 324C240 312.954 231.046 304 220 304ZM214 373H226" stroke="#8AD1FF" stroke-width="8" stroke-linecap="round"/>
+
+    <text x="270" y="326" fill="#EAF6FF" font-family="Arial, sans-serif" font-size="19" font-weight="700">正在加载语音助手</text>
+    <text x="270" y="356" fill="#C1D5FF" font-family="Arial, sans-serif" font-size="15">当前主题联动，所有模型状态都统一展示在这里</text>
+    <text x="184" y="426" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="34" font-weight="700">正在加载 LLM</text>
+    <text x="184" y="466" fill="#D1E3FF" font-family="Arial, sans-serif" font-size="17">正在准备语义理解模型，请稍候</text>
+
+    <rect x="168" y="532" width="384" height="132" rx="28" fill="#14264D"/>
+    <rect x="168.5" y="532.5" width="383" height="131" rx="27.5" stroke="#4F73C7" stroke-opacity="0.35"/>
+    <circle cx="222" cy="598" r="32" fill="#20376B"/>
+    <text x="206" y="607" fill="#8FB9FF" font-family="Arial, sans-serif" font-size="24" font-weight="700">01</text>
+    <text x="286" y="588" fill="#EAF6FF" font-family="Arial, sans-serif" font-size="18" font-weight="700">LLM</text>
+    <text x="286" y="620" fill="#8FB9FF" font-family="Arial, sans-serif" font-size="15">加载中...</text>
+
+    <rect x="168" y="680" width="384" height="132" rx="28" fill="url(#active)"/>
+    <rect x="168.5" y="680.5" width="383" height="131" rx="27.5" stroke="#C3F1FF" stroke-opacity="0.55"/>
+    <circle cx="222" cy="746" r="32" fill="#0E57C4" fill-opacity="0.5"/>
+    <text x="206" y="755" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="24" font-weight="700">02</text>
+    <text x="286" y="736" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="18" font-weight="700">STT</text>
+    <text x="286" y="768" fill="#E8FCFF" font-family="Arial, sans-serif" font-size="15">正在初始化识别引擎</text>
+
+    <rect x="168" y="828" width="384" height="132" rx="28" fill="#14264D"/>
+    <rect x="168.5" y="828.5" width="383" height="131" rx="27.5" stroke="#4F73C7" stroke-opacity="0.35"/>
+    <circle cx="222" cy="894" r="32" fill="#20376B"/>
+    <text x="206" y="903" fill="#8FB9FF" font-family="Arial, sans-serif" font-size="24" font-weight="700">03</text>
+    <text x="286" y="884" fill="#EAF6FF" font-family="Arial, sans-serif" font-size="18" font-weight="700">TTS</text>
+    <text x="286" y="916" fill="#8FB9FF" font-family="Arial, sans-serif" font-size="15">等待中</text>
+
+    <rect x="168" y="986" width="384" height="114" rx="26" fill="#10213F"/>
+    <rect x="168.5" y="986.5" width="383" height="113" rx="25.5" stroke="#5A7CCC" stroke-opacity="0.42"/>
+    <text x="192" y="1028" fill="#9AD8FF" font-family="Arial, sans-serif" font-size="16" font-weight="700">低功耗提示</text>
+    <text x="192" y="1062" fill="#D7E7FF" font-family="Arial, sans-serif" font-size="15">不想重复加载模型，请将 App 挂在后台，不要杀进程</text>
+  </g>
+</svg>

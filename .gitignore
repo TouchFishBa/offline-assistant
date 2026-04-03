@@ -1,19 +1,47 @@
+# ── AI IDE 配置（不提交） ──────────────────────
 .cline/
 .trae/
 .qoder/
 .codebuddy/
 .kiro/
 .agent/
-.agents/
+.cursor/
+.real/
+.windsurf/
+
+# ── 外部依赖 / 大型二进制 ─────────────────────
 llama.cpp/
 models/
+
+# ── 模型训练 / 转换相关（保留本地，不提交） ────
+gguf/
+model-scripts/
+*.py
+*.jsonl
+*.ipynb
+*.sh
+
+# ── Flutter / Dart 构建产物 ───────────────────
 build/
 .dart_tool/
 .pub-cache/
 .idea/
 .vscode/
+.gradle/
+.gradle-user-home/
 *.log
 *.db
+
+# ── 前端 ──────────────────────────────────────
 node_modules/
 dist/
+
+# ── 截图 / 临时文件 ──────────────────────────
+*.png
+*.jpg
+*.jpeg
+tmp_*
+_tmp_*
+_head_*
+snippet.txt
 

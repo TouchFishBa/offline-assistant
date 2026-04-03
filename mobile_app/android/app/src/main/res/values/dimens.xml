@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 悬浮窗按钮尺寸 -->
+    <dimen name="floating_button_size">45dp</dimen>
+
+    <!-- 悬浮窗卡片宽度 -->
+    <dimen name="floating_card_width">300dp</dimen>
+
+    <!-- 悬浮窗内边距 -->
+    <dimen name="floating_padding">16dp</dimen>
+
+    <!-- 悬浮窗圆角 -->
+    <dimen name="floating_corner_radius">20dp</dimen>
+
+    <!-- 悬浮窗图标尺寸 -->
+    <dimen name="floating_icon_size">24dp</dimen>
+
+    <!-- 悬浮窗大图标尺寸 -->
+    <dimen name="floating_large_icon_size">60dp</dimen>
+
+    <!-- 悬浮窗波纹效果大小 -->
+    <dimen name="floating_wave_size">50dp</dimen>
+</resources>

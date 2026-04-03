@@ -1,0 +1,72 @@
+<svg width="720" height="1280" viewBox="0 0 720 1280" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="60" y1="40" x2="640" y2="1220" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF8F1"/>
+      <stop offset="1" stop-color="#FFF0E2"/>
+    </linearGradient>
+    <linearGradient id="card" x1="140" y1="240" x2="584" y2="868" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFDFB"/>
+      <stop offset="1" stop-color="#FFF3EA"/>
+    </linearGradient>
+    <linearGradient id="hero" x1="168" y1="280" x2="560" y2="520" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFD1A6"/>
+      <stop offset="1" stop-color="#FFC2B7"/>
+    </linearGradient>
+    <linearGradient id="chip1" x1="168" y1="610" x2="552" y2="650" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFB35C"/>
+      <stop offset="1" stop-color="#FF8A5B"/>
+    </linearGradient>
+    <filter id="shadow" x="92" y="200" width="536" height="752" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="22"/>
+      <feGaussianBlur stdDeviation="24"/>
+      <feComposite in2="hardAlpha" operator="out"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.593981 0 0 0 0 0.402305 0 0 0 0 0.257218 0 0 0 0.18 0"/>
+      <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1_1"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1_1" result="shape"/>
+    </filter>
+  </defs>
+
+  <rect width="720" height="1280" fill="url(#bg)"/>
+  <circle cx="595" cy="149" r="122" fill="#FFE7D2" fill-opacity="0.55"/>
+  <circle cx="97" cy="1096" r="148" fill="#FFE0CE" fill-opacity="0.46"/>
+
+  <g filter="url(#shadow)">
+    <rect x="140" y="240" width="440" height="656" rx="40" fill="url(#card)"/>
+    <rect x="156" y="256" width="408" height="224" rx="32" fill="url(#hero)"/>
+    <circle cx="220" cy="328" r="34" fill="#FFF5EB"/>
+    <path d="M220 302C208.954 302 200 310.954 200 322C200 328.777 203.376 334.764 208.54 338.381V351C208.54 357.075 213.465 362 219.54 362H220.46C226.535 362 231.46 357.075 231.46 351V338.381C236.624 334.764 240 328.777 240 322C240 310.954 231.046 302 220 302ZM214 371H226" stroke="#FF8E4B" stroke-width="8" stroke-linecap="round"/>
+    <text x="270" y="324" fill="#7A3518" font-family="Arial, sans-serif" font-size="19" font-weight="700">正在加载语音助手</text>
+    <text x="270" y="355" fill="#8E5A3B" font-family="Arial, sans-serif" font-size="15">模型初始化完成前，先帮你把环境准备好</text>
+    <text x="184" y="426" fill="#7A3518" font-family="Arial, sans-serif" font-size="34" font-weight="700">正在加载 STT</text>
+    <text x="184" y="466" fill="#8E5A3B" font-family="Arial, sans-serif" font-size="17">正在准备语音识别模型，请稍候</text>
+
+    <rect x="168" y="532" width="384" height="132" rx="28" fill="#FFF8F2"/>
+    <rect x="168" y="532" width="384" height="132" rx="28" stroke="#F5C9AE" stroke-width="2"/>
+
+    <rect x="188" y="562" width="74" height="72" rx="24" fill="url(#chip1)"/>
+    <text x="207" y="606" fill="white" font-family="Arial, sans-serif" font-size="26" font-weight="700">01</text>
+    <text x="290" y="588" fill="#7A3518" font-family="Arial, sans-serif" font-size="18" font-weight="700">LLM</text>
+    <text x="290" y="620" fill="#AB785A" font-family="Arial, sans-serif" font-size="15">等待中</text>
+
+    <rect x="168" y="680" width="384" height="132" rx="28" fill="#FFFFFF"/>
+    <rect x="168" y="680" width="384" height="132" rx="28" stroke="#FFB881" stroke-width="2.5"/>
+    <rect x="188" y="710" width="74" height="72" rx="24" fill="url(#chip1)"/>
+    <text x="207" y="754" fill="white" font-family="Arial, sans-serif" font-size="26" font-weight="700">02</text>
+    <text x="290" y="736" fill="#7A3518" font-family="Arial, sans-serif" font-size="18" font-weight="700">STT</text>
+    <text x="290" y="768" fill="#FF8E4B" font-family="Arial, sans-serif" font-size="15">加载中...</text>
+
+    <rect x="168" y="828" width="384" height="132" rx="28" fill="#FFF8F2"/>
+    <rect x="168" y="828" width="384" height="132" rx="28" stroke="#F5C9AE" stroke-width="2"/>
+    <rect x="188" y="858" width="74" height="72" rx="24" fill="#FFEBDD"/>
+    <text x="207" y="902" fill="#D29872" font-family="Arial, sans-serif" font-size="26" font-weight="700">03</text>
+    <text x="290" y="884" fill="#7A3518" font-family="Arial, sans-serif" font-size="18" font-weight="700">TTS</text>
+    <text x="290" y="916" fill="#AB785A" font-family="Arial, sans-serif" font-size="15">等待中</text>
+
+    <rect x="168" y="986" width="384" height="110" rx="26" fill="#FFF7EF"/>
+    <rect x="168" y="986" width="384" height="110" rx="26" stroke="#F0D3BD" stroke-width="2"/>
+    <text x="192" y="1028" fill="#7A3518" font-family="Arial, sans-serif" font-size="16" font-weight="700">小提示</text>
+    <text x="192" y="1062" fill="#8E5A3B" font-family="Arial, sans-serif" font-size="15">不想重复加载模型，请将 App 挂在后台不要杀进程</text>
+  </g>
+</svg>
